@@ -5,6 +5,15 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OG Sports</title>
+<link rel="modulepreload" href="shop.js">
+<link rel="modulepreload" href="products.js">
+<link rel="modulepreload" href="paint.js">
+<link rel="modulepreload" href="stage.js">
+<link rel="modulepreload" href="shaders.js">
+<link rel="modulepreload" href="subdivide.js">
+<link rel="modulepreload" href="world.js">
+<link rel="modulepreload" href="three.js">
+<link rel="modulepreload" href="world-data.js">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050505">
 <meta name="claude:search" content="Arabic, right-to-left demo shop for a sportswear store. A split gate, black for men and pink for women, leads into a dark 3D studio: sneakers on lit shelves around a neon OG sign, racks of team shirts and training tops. Buyers turn a product in 3D, pick size and colour, print a name and number on the back, kick it into the cart, and send the order by WhatsApp. Works as a plain list without 3D. Also: sneaker wall, football shirt customiser, immersive store.">
@@ -127,6 +136,7 @@ footer{align-items:flex-end;gap:12px}#at{font-size:28px}#ap{font-size:14px;min-h
 <div id="net" aria-hidden="true"><svg viewBox="0 0 32 26" aria-hidden="true"><path class="nt" d="M5 5l3 15M11 4.5l1 15.5M16 4.5V20M21 4.5L20 20M27 5l-3 15M4.4 9h23.2M5 13h22M5.8 17h20.4"/><path class="po" d="M2.5 23.5V3h27v20.5"/></svg></div><div id="ball" aria-hidden="true"><div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><g fill="#111"><path d="M20 12l7.6 5.5-2.9 8.9h-9.4l-2.9-8.9z"/><path d="M20 1l5 3-5 4-5-4zM1.500 17l1.500-6 5 .5.500 6-4 3.500zM38.500 17l-1.500-6-5 .5-.5 6 4 3.500zM8 35l-3-5.500 3.500-4 5.500 2 .2 6zM32 35l3-5.500-3.500-4-5.500 2-.2 6z"/></g><g stroke="#111" stroke-width="1.300" fill="none"><path d="M20 12V7M27.600 17.500l4.900-1.700M24.700 26.400l3 4.100M15.300 26.400l-3 4.100M12.400 17.500l-4.900-1.700"/></g></svg></div></div>
 <div id="toast" role="status"><span></span><button type="button">افتح السلة</button></div>
 <p id="load" role="status"></p><div id="no" role="alert" hidden></div>
+<script>/* a tap before the shop has loaded still counts */for(const s of["m","f"])document.getElementById("g"+s).onclick=()=>{self.OGWANT=s;document.getElementById("load").textContent="يُجهَّز العرض"};document.getElementById("skip").onclick=()=>{self.OGWANT="list";document.getElementById("load").textContent="تُفتح القائمة"}</script>
 <script type="module" src="shop.js"></script>
 </body>
 </html>

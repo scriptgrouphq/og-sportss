@@ -1,8 +1,8 @@
-# OG Sports: 3D showroom demo
+# OG Sports: 3D shop demo
 
-A demo site by North for a sportswear shop in Aleppo. A split gate leads through clouds into a clothing studio modelled and lit in Blender. Scrolling moves the camera from rack to rack, and any shirt can be taken off the rail, turned, and dressed in a real product photo.
+A demo shop by North for a sportswear store in Aleppo. A split gate leads into a dark studio modelled and lit in Blender. Shoes stand on lit shelves around the neon sign, and shirts hang on racks. Buyers turn a product in 3D, choose size and colour, print a name and number, and send the order by WhatsApp. If 3D cannot run, the same shop works as a plain list.
 
-Products and prices are samples.
+Products, names and prices are samples.
 
 ## Run it
 
@@ -14,14 +14,18 @@ It is a static site with no build step. Serve the folder over HTTP and open `ind
 
 | File | What it does |
 |---|---|
-| `products.js` | Sections, racks, names and prices. Edit this first. |
-| `g1.webp` to `g21.webp` | The print on each shirt: front on the left half, back on the right |
-| `app.js` | Camera, racks, neon sign, loading and controls |
-| `shaders.js` | Materials, floor reflection, lens blur, clouds |
-| `cloth.js` | Live cloth simulation |
-| `fit.js` | Fits a flat product photo onto the shirt |
+| `products.js` | Products, prices, sizes, colours, print price and the shop's WhatsApp number. Edit this first. |
+| `s1.webp` to `s8.webp`, `w1.webp` to `w8.webp` | Shoe pictures for the list and cart (men, women) |
+| `shop.js` | Product panel, printing, cart, order message and list |
+| `paint.js` | Draws shirts, names and numbers |
+| `stage.js` | Camera, shelves, racks, sign and the product in hand |
+| `shaders.js` | Materials, floor reflection, lens blur, outline, clouds |
 | `world.js`, `world-data.js`, `*-s.webp`, `*-n.webp` | Studio geometry and the light baked in Blender |
+
+`SHOP.whatsapp` in `products.js` is empty, so WhatsApp asks the buyer to pick a contact. Put the shop's number there in international form, digits only.
 
 ## Third-party
 
-three.js (MIT licence) and the Alexandria typeface (SIL Open Font License).
+- Shoe model: [Materials Variants Shoe](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe), (c) Shopify, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changed: simplified, reshaped, recoloured, and the original marks removed.
+- three.js (MIT licence)
+- Alexandria typeface (SIL Open Font License)

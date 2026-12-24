@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-w="m" class="gated">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OG Sports</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;src:url(alexandria-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:dark;--neon:#eef4ff;--soft:rgba(255,255,255,.66);--line:rgba(255,255,255,.22);--pad:clamp(18px,3.6vw,60px);--ease:cubic-bezier(.16,1,.3,1)}
+[data-w=f]{--neon:#ff3d9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#050505;color:#fff;font:400 16px/1.7 Alexandria,Tahoma,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+h1,h2,p{margin:0;font-weight:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0}
+:focus-visible{outline:1.5px solid var(--neon);outline-offset:4px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#0007,transparent 14%,transparent 72%,#0009)}
+.ui{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.lit .ui{opacity:1;visibility:visible;transition-duration:1.2s}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:clamp(12px,2vw,26px) var(--pad)}
+#brand{font-weight:300;font-size:17px;direction:ltr}
+.sw{display:flex;gap:26px}
+.sw button{position:relative;font-size:16px;font-weight:300;color:var(--soft);transition:color .4s;min-width:44px}
+.sw button::after{content:"";position:absolute;inset:auto 0 6px;height:1.5px;background:var(--neon);box-shadow:0 0 10px var(--neon);transform:scaleX(0);transition:transform .8s var(--ease)}
+.sw [aria-pressed=true]{color:#fff;font-weight:500}.sw [aria-pressed=true]::after{transform:none}
+#snd{width:44px;display:grid;place-items:center}#snd svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
+.end{display:flex;align-items:center;gap:22px}
+#rail button{position:fixed;z-index:3;cursor:pointer;touch-action:none}
+#rail button:focus-visible{outline-offset:-4px}
+footer{position:fixed;inset:auto 0 0;z-index:4;padding:0 var(--pad) clamp(14px,2.2vh,26px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;pointer-events:none}
+footer button{pointer-events:auto}
+#h{position:relative;flex:1;min-height:76px}
+#h>div{position:absolute;inset:auto 0 0;transition:opacity .5s,transform .9s var(--ease)}
+h1,h2{font-weight:300;font-size:clamp(22px,min(3vw,4.8vh),46px);line-height:1.35}
+#a p,#b p{color:var(--soft);font-weight:300;font-size:clamp(14px,1.15vw,17px)}
+#b{opacity:0;transform:translateY(16px)}
+.pick #a{opacity:0;transform:translateY(-16px)}.pick #b{opacity:1;transform:none}
+#pr{direction:ltr;unicode-bidi:isolate;color:#fff;font-weight:500;margin-right:16px}
+#ud{display:flex;gap:10px}.pick #ud,body:not(.pick) #lr{display:none}#lr{display:flex;gap:10px}
+.nav{display:flex;gap:10px;align-items:center}
+.none .nav{display:none}
+#tools{position:fixed;z-index:6;left:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0;visibility:hidden;transition:opacity .4s}
+.pick.lit #tools{opacity:1;visibility:visible;transition:opacity .8s .5s}.long .photo{display:none!important}
+#tools label,#tools button,#undo{min-height:44px;padding:0 16px;background:rgba(10,10,10,.62);border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;position:relative;overflow:hidden;cursor:pointer}#tools p{max-width:210px;font-size:14px}
+#tools input{position:absolute;inset:0;opacity:0;font-size:0;cursor:pointer}#tools label:focus-within{outline:1.5px solid #fff}#undo{position:fixed;z-index:6;left:var(--pad);top:50%}.pick #undo{opacity:0;visibility:hidden}
+@media(hover:hover){#tools button:hover,#tools label:hover,#undo:hover{background:#fff;color:#000}}
+.nav button{width:50px;height:50px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s;background:#0006}
+.nav svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+@media(hover:hover){.nav button:hover{background:#fff;color:#000}}
+#steps{position:fixed;z-index:4;right:var(--pad);top:42%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-shadow:0 0 12px #000,0 0 4px #000}
+#steps button{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:300;color:var(--soft);transition:color .4s}#steps button::before{content:"";width:16px;height:1.5px;background:currentColor;transition:width .7s var(--ease),box-shadow .5s}
+#steps [aria-current=true]{color:#fff}#steps [aria-current=true]::before{width:40px;box-shadow:0 0 10px var(--neon)}.pick #steps,.none #steps{opacity:0;visibility:hidden}
+.nav button:disabled{opacity:.35;cursor:default}
+#demo{position:fixed;z-index:4;inset:auto auto 6px var(--pad);font-size:13px;line-height:1.4;color:rgba(255,255,255,.6);display:none}
+#load{position:fixed;z-index:30;inset-inline:0;top:clamp(18px,4vh,38px);margin:0;text-align:center;font-size:15px;color:#fff;text-shadow:0 0 10px #000,0 0 3px #000;pointer-events:none}
+#no{position:fixed;inset:auto 16px 16px;background:#fff;color:#000;padding:14px;z-index:40}[hidden]{display:none!important}
+@media(max-width:640px){#steps{right:0;padding-right:14px}#steps button{font-size:0;gap:0;min-width:44px}#steps [aria-current=true]::before{width:26px}footer{flex-direction:column;align-items:stretch;gap:12px}#h{min-height:82px;flex:none}.nav{justify-content:space-between}#brand{font-size:15px;white-space:nowrap}.sw{gap:16px}.end{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+#shade{transition:opacity .8s}.gated #shade{opacity:0}
+#gate{position:fixed;inset:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;transition:opacity .55s,visibility .55s}
+html:not(.gated) #gate{opacity:0;visibility:hidden;pointer-events:none}
+#gate button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 16px clamp(84px,15vh,150px)}
+#gate b{font-weight:900;font-size:clamp(48px,8.4vw,132px);line-height:1.42;transition:transform .9s var(--ease)}
+#gate span{color:rgba(255,255,255,.86);font-size:clamp(14px,1.25vw,18px)}
+#gate button:hover b{transform:translateY(-12px)}
+#gate button:focus-visible{outline-offset:-12px}
+#seal{position:absolute;inset:0;margin:auto;top:-13vh;width:min(50vmin,470px);height:auto;pointer-events:none;overflow:visible}
+#seal .o{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:1100;stroke-dashoffset:1100}
+#seal .f{fill:#fff;opacity:0}
+.gated #seal .o{animation:dr 1.9s .15s var(--ease) forwards}.gated #seal .f{animation:fi .9s 1.3s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+#gate p{position:absolute;bottom:clamp(20px,4vh,38px);inset-inline:0;text-align:center;font-size:14px;color:rgba(255,255,255,.86);pointer-events:none}
+@media(max-aspect-ratio:1/1){#gate{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#gate button{justify-content:flex-start;padding:max(38px,7vh) 16px}#gate button+button{justify-content:flex-end;padding-bottom:max(74px,11vh)}#gate b{font-size:clamp(56px,19vw,120px)}#seal{top:0;width:46vmin}}
+@media(prefers-reduced-motion:reduce){#seal .o{stroke-dashoffset:0!important}#seal .f{opacity:1!important}}
+@media(max-width:640px){#tools{left:0;right:0;top:auto;bottom:150px;transform:none;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 12px}#tools label,#tools button{padding:0 12px}#tools p{width:100%;max-width:none;text-align:center;margin:0}#undo{top:auto;bottom:170px;left:14px}#h{min-height:64px}}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="استوديو ملابس ثلاثي الأبعاد: أرضية إسمنتية وسقف أسود وشعار OG من نيون، وثلاث علّاقات معدنية عليها كنزات"></canvas>
+<div id="shade"></div>
+<div id="gate"><button id="gm" type="button"><b>رجال</b><span>ادخل من الجهة السوداء</span></button><button id="gf" type="button"><b>نساء</b><span>ادخلي من الجهة الوردية</span></button>
+<svg id="seal" viewBox="0 0 200 162" role="img" aria-label="OG"><path class="o" pathLength="1100" d="M179.0 160.6L177.0 161.2L174.7 159.7L171.7 156.2L168.9 151.3L167.9 150.6L166.9 151.0L163.0 155.1L159.3 158.0L156.2 159.8L151.4 161.3L145.7 161.8L141.3 161.5L135.8 159.9L131.7 157.9L127.7 155.1L122.6 150.5L120.1 147.8L116.8 143.2L113.4 137.1L111.5 132.9L109.2 126.2L107.8 120.0L107.4 119.2L106.7 118.8L105.1 119.4L54.0 160.7L52.6 161.2L51.3 161.0L44.7 157.8L39.8 154.7L32.2 148.5L26.8 143.2L21.1 136.4L14.8 127.4L11.9 122.4L7.3 113.4L5.0 107.4L2.8 100.4L1.0 92.6L0.4 88.1L0.0 78.8L0.4 72.8L1.4 66.6L3.8 59.2L6.5 53.6L10.4 47.9L14.3 43.5L66.9 0.5L68.6 0.0L71.9 0.1L81.2 1.7L87.4 3.6L91.9 5.5L96.7 8.1L103.1 12.5L109.5 18.4L115.3 25.2L120.1 32.6L124.4 41.3L127.4 50.2L128.8 55.9L129.6 62.1L130.0 68.5L130.6 69.8L131.3 70.1L132.3 69.7L140.9 63.6L149.4 59.4L155.4 58.0L160.7 58.0L165.7 59.4L169.8 62.2L173.6 66.0L179.7 73.8L183.0 77.1L186.5 78.6L190.8 78.3L191.8 78.9L193.0 80.6L193.2 82.1L192.2 83.3L172.5 95.6L170.6 96.4L169.1 96.3L166.5 95.6L163.2 93.5L159.1 89.8L150.4 79.6L147.1 77.1L143.8 76.0L141.8 76.0L139.5 76.6L137.2 77.9L135.2 79.6L133.3 81.9L131.7 84.5L129.7 89.9L129.1 95.9L129.6 103.7L131.6 112.6L132.9 116.5L135.0 121.0L138.3 126.6L140.9 130.3L144.2 133.9L147.3 136.7L151.0 139.1L156.6 141.7L159.1 142.2L161.5 142.0L163.8 141.1L165.6 139.7L166.2 138.7L166.4 137.3L166.5 132.5L166.1 131.3L164.4 130.5L156.0 129.5L152.7 130.0L149.8 131.4L148.6 131.5L146.7 130.3L146.0 128.6L146.4 127.6L162.6 111.4L164.6 110.6L168.7 110.7L183.8 112.7L187.1 112.9L192.0 112.3L197.0 109.9L198.4 110.2L199.5 111.3L200.0 112.6L199.6 113.8L189.6 125.1L188.4 127.6L189.1 135.2L190.6 139.1L191.6 140.0L192.8 140.4L196.7 139.3L196.9 139.7L193.8 145.7L190.4 151.1ZM83.4 123.1L84.4 122.4L85.3 121.0L88.4 112.6L90.0 104.3L90.6 95.9L90.2 86.0L89.2 78.2L87.0 69.5L84.2 61.9L80.6 54.9L76.1 48.6L72.3 44.2L67.8 40.5L62.5 37.1L55.5 34.4L48.4 33.1L45.2 33.3L44.1 34.2L42.7 36.1L39.4 42.3L37.8 47.9L36.9 55.9L37.2 63.7L38.1 70.5L40.8 80.4L44.2 89.3L47.9 96.5L52.3 103.5L57.1 109.4L62.2 114.4L68.3 118.9L73.0 121.2L78.7 122.9L82.0 123.3Z"/><path class="f" fill-rule="evenodd" d="M179.0 160.6L177.0 161.2L174.7 159.7L171.7 156.2L168.9 151.3L167.9 150.6L166.9 151.0L163.0 155.1L159.3 158.0L156.2 159.8L151.4 161.3L145.7 161.8L141.3 161.5L135.8 159.9L131.7 157.9L127.7 155.1L122.6 150.5L120.1 147.8L116.8 143.2L113.4 137.1L111.5 132.9L109.2 126.2L107.8 120.0L107.4 119.2L106.7 118.8L105.1 119.4L54.0 160.7L52.6 161.2L51.3 161.0L44.7 157.8L39.8 154.7L32.2 148.5L26.8 143.2L21.1 136.4L14.8 127.4L11.9 122.4L7.3 113.4L5.0 107.4L2.8 100.4L1.0 92.6L0.4 88.1L0.0 78.8L0.4 72.8L1.4 66.6L3.8 59.2L6.5 53.6L10.4 47.9L14.3 43.5L66.9 0.5L68.6 0.0L71.9 0.1L81.2 1.7L87.4 3.6L91.9 5.5L96.7 8.1L103.1 12.5L109.5 18.4L115.3 25.2L120.1 32.6L124.4 41.3L127.4 50.2L128.8 55.9L129.6 62.1L130.0 68.5L130.6 69.8L131.3 70.1L132.3 69.7L140.9 63.6L149.4 59.4L155.4 58.0L160.7 58.0L165.7 59.4L169.8 62.2L173.6 66.0L179.7 73.8L183.0 77.1L186.5 78.6L190.8 78.3L191.8 78.9L193.0 80.6L193.2 82.1L192.2 83.3L172.5 95.6L170.6 96.4L169.1 96.3L166.5 95.6L163.2 93.5L159.1 89.8L150.4 79.6L147.1 77.1L143.8 76.0L141.8 76.0L139.5 76.6L137.2 77.9L135.2 79.6L133.3 81.9L131.7 84.5L129.7 89.9L129.1 95.9L129.6 103.7L131.6 112.6L132.9 116.5L135.0 121.0L138.3 126.6L140.9 130.3L144.2 133.9L147.3 136.7L151.0 139.1L156.6 141.7L159.1 142.2L161.5 142.0L163.8 141.1L165.6 139.7L166.2 138.7L166.4 137.3L166.5 132.5L166.1 131.3L164.4 130.5L156.0 129.5L152.7 130.0L149.8 131.4L148.6 131.5L146.7 130.3L146.0 128.6L146.4 127.6L162.6 111.4L164.6 110.6L168.7 110.7L183.8 112.7L187.1 112.9L192.0 112.3L197.0 109.9L198.4 110.2L199.5 111.3L200.0 112.6L199.6 113.8L189.6 125.1L188.4 127.6L189.1 135.2L190.6 139.1L191.6 140.0L192.8 140.4L196.7 139.3L196.9 139.7L193.8 145.7L190.4 151.1ZM83.4 123.1L84.4 122.4L85.3 121.0L88.4 112.6L90.0 104.3L90.6 95.9L90.2 86.0L89.2 78.2L87.0 69.5L84.2 61.9L80.6 54.9L76.1 48.6L72.3 44.2L67.8 40.5L62.5 37.1L55.5 34.4L48.4 33.1L45.2 33.3L44.1 34.2L42.7 36.1L39.4 42.3L37.8 47.9L36.9 55.9L37.2 63.7L38.1 70.5L40.8 80.4L44.2 89.3L47.9 96.5L52.3 103.5L57.1 109.4L62.2 114.4L68.3 118.9L73.0 121.2L78.7 122.9L82.0 123.3Z"/></svg>
+<p>العظمة ليست للجميع</p></div>
+<header class="ui"><button id="brand" type="button" aria-label="OG Sports، العودة إلى البوابة">OG Sports</button>
+  <div class="end"><div class="sw" role="group" aria-label="القسم"><button id="m" type="button" aria-pressed="true">رجال</button><button id="f" type="button" aria-pressed="false">نساء</button></div>
+  <button id="snd" type="button" aria-pressed="false" aria-label="صوت النيون"><svg class="off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.500-3.500H4zM16 9.500l5 5M21 9.500l-5 5"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4zM15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg></button></div>
+</header>
+<div id="rail" class="ui" role="group" aria-label="علّاقة الكنزات"></div>
+<div id="steps" class="ui" role="group" aria-label="العلّاقات"></div>
+<div id="tools" role="group" aria-label="الكنزة"><label class="photo">ألبسها صورة الأمام<input type="file" id="swp" accept="image/*"></label><label class="photo">صورة الظهر<input type="file" id="swb" accept="image/*"></label><button id="del" type="button">أزلها</button><p id="tip" role="status"></p></div>
+<button id="undo" class="ui" type="button" hidden>أعد القطع المزالة</button>
+<footer class="ui"><div id="h"><div id="a"><h1 id="at">العظمة ليست للجميع</h1><p id="ap"></p></div>
+  <div id="b" aria-live="polite"><h2 id="nm"></h2><p><span id="ln"></span><span id="pr"></span></p></div></div>
+  <div class="nav"><div id="ud"><button id="up" type="button" aria-label="العلّاقة السابقة"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button><button id="dn" type="button" aria-label="العلّاقة التالية"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div><div id="lr"><button id="pv" type="button" aria-label="الكنزة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button id="nx" type="button" aria-label="الكنزة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div></div></footer>
+<p id="load" role="status">يُجهَّز الاستوديو</p>
+<div id="no" hidden>متصفحك لا يدعم هذا العرض. افتح الصفحة من Chrome أو Safari محدّث.</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 A demo shop by North for a sportswear store in Aleppo. A split gate leads into a dark studio modelled and lit in Blender. Shoes stand on lit shelves around the neon sign, and shirts hang on racks. Buyers turn a product in 3D, choose size and colour, print a name and number, and send the order by WhatsApp. If 3D cannot run, the same shop works as a plain list.
 
-Products, names and prices are samples.
+The men's shoes, winter wear and socks use the shop's own photos. Their names are placeholders and their prices are not set. Shirts and women's shoes are samples.
 
 ## Run it
 
@@ -12,15 +12,22 @@ It is a static site with no build step. Serve the folder over HTTP and open `ind
 
 ## Where things are
 
+Everything except the page itself is in the release folder `r9/`. Files in it are kept on the visitor's device, so **rename the folder for each release** (and update it in `index.html` and `sw.js`).
+
 | File | What it does |
 |---|---|
-| `products.js` | Products, prices, sizes, colours, print price and the shop's WhatsApp number. Edit this first. |
-| `s1.webp` to `s8.webp`, `w1.webp` to `w8.webp` | Shoe pictures for the list and cart (men, women) |
+| `products.js` | Products, prices, sizes, colours, print price and the shop's WhatsApp number. Edit this first. `price: null` shows "price by WhatsApp". |
+| `p*.webp`, `q*.webp` | The shop's own product photos (`p` cut out for the wall, `q` as taken) |
+| `w*.webp` | Sample women's shoes |
 | `shop.js` | Product panel, printing, cart, order message and list |
-| `paint.js` | Draws shirts, names and numbers |
-| `stage.js` | Camera, shelves, racks, sign and the product in hand |
+| `paint.js` | Draws sample shirts, names and numbers |
+| `stage.js` | Camera, shelves, racks, sign, the product in hand, and streaming |
 | `shaders.js` | Materials, floor reflection, lens blur, outline, clouds |
-| `world.js`, `world-data.js`, `*-s.webp`, `*-n.webp` | Studio geometry and the light baked in Blender |
+| `low.js`, `d0.js` | The first view: small textures and the wall |
+| `d1.js`, `d2.js`, `d3.js` | Women's shoe, racks and shirts, rest of the room, fetched in the background |
+| `*-s.webp`, `*-n.webp`, `*-c.jpg` | Full-size light and colour maps, swapped in while nothing moves |
+
+`sw.js` keeps the release on the device after the first visit.
 
 `SHOP.whatsapp` in `products.js` is empty, so WhatsApp asks the buyer to pick a contact. Put the shop's number there in international form, digits only.
 

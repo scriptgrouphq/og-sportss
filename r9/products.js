@@ -1,0 +1,36 @@
+// The whole shop in one list. Change names, prices, colours and sizes here; the 3D studio, the list and the cart follow.
+export const SHOP = { currency: '$', whatsapp: '', printPrice: 3 }; // whatsapp: country code and number, digits only, e.g. 9639xxxxxxxx
+const I = '#e8e4d9', K = '#14151a', CL = ['S', 'M', 'L', 'XL', 'XXL'], MEN = [40, 41, 42, 43, 44, 45], WOMEN = [36, 37, 38, 39, 40, 41];
+const COLORS = [{ name: 'فحم', base: '#23262c', trim: '#15171b' }, { name: 'رمل', base: '#d9d4c7', trim: '#d9d4c7' }, { name: 'كحلي', base: '#22375c', trim: '#182743' }, { name: 'زيتوني', base: '#4d5a41', trim: '#39442f' }, { name: 'خمري', base: '#6d1522', trim: '#4f0e18' }];
+const shirt = (id, name, line, price, look, more) => ({ id, kind: 'shirt', name, line, price, look, sizes: CL, ...more });
+const sport = (id, name, line, price, color) => shirt(id, name, line, price, { long: true }, { colors: COLORS, color, print: true });
+const tee = (id, name, line, price, look, color) => shirt(id, name, line, price, look, color == null ? {} : { colors: COLORS, color });
+// shape: runner, high, chunky or flat; colours: up = upper, acc = side panels, sole, dark = lining, lace
+const shoe = (id, name, line, price, shape, up, acc, sole, dark, lace, more) => ({ id, kind: 'shoe', name, line, price, shape, look: { up, acc, sole, dark, lace }, sizes: MEN, ...more });
+// real goods, shown with the shop's own photos. price: null reads as "ask for the price"; put a number to show it.
+const real = (id, name, line, size, price = null) => ({ id, kind: 'shoe', pic: 1, name, line, price, size, look: {}, sizes: MEN });
+const photo = (id, name, line, sizes, more) => ({ id, kind: 'photo', name, line, price: null, look: { src: (more?.shots || [id])[0] }, sizes, ...more }), v = (name, base, src) => ({ name, base, src }), SOCK = ['39–42', '43–46'];
+export const SECTIONS = {
+  m: { title: 'رجال', stations: [
+    { id: 'shoes', title: 'الأحذية', text: 'أحذية ملاعب وسنيكرز من صور المحل. اختر حذاءً لترى تفاصيله.', types: ['أحذية ملاعب', 'Sneakers'], items: [
+      real('p1', 'فوشيا', 'حذاء ملاعب، نعل بمسامير', .62), real('p4', 'أبيض وذهبي', 'Sneakers بنعل مرتفع', .78), real('p7', 'رمادي وأسود', 'Sneakers منخفض', .78), real('p3', 'جمر', 'حذاء ملاعب، نعل بمسامير', .62),
+      real('p2', 'موجة', 'حذاء ملاعب، نعل بمسامير', .62), real('p6', 'أبيض ثلجي', 'Sneakers منخفض', .62), real('p8', 'رمادي فاتح', 'Sneakers منخفض', .78), real('p5', 'أسود كامل', 'Sneakers بنعل مرتفع', .62)] },
+    { id: 'teams', title: 'ملابس الفرق', text: 'كنزات فرق نطبع عليها الاسم والرقم اللذين تريدهما.', types: ['كنزات', 'طباعة اسم ورقم'], items: [
+      shirt('g1', 'خطوط الليل', 'أسود بخطوط عاجية', 20, { base: K, trim: I, ink: I, line: '#cfc9ba' }, { print: true }), shirt('g2', 'حزام', 'عاجي وحزام كحلي', 20, { base: '#e4dfd3', trim: '#1c3358', ink: '#1c3358', band: '#1c3358' }, { print: true }), shirt('g3', 'كحلي', 'كحلي وياقة ذهبية', 20, { base: '#1b3557', trim: '#c9a65a', ink: '#c9a65a' }, { print: true }),
+      shirt('g4', 'خمري', 'خمري بحواف عاجية', 20, { base: '#74182a', trim: '#e6dcc6', ink: '#e6dcc6' }, { print: true }), shirt('g5', 'عاج', 'عاجي بحواف سوداء', 20, { base: '#e4dfd3', trim: K, ink: K }, { print: true }), shirt('g6', 'صنوبر', 'أخضر بحواف عاجية', 20, { base: '#20543f', trim: I, ink: I }, { print: true }), shirt('g7', 'وشاح', 'أسود بوشاح رملي', 20, { base: '#1c1d22', trim: '#c4b08a', ink: '#14151a', sash: '#c4b08a' }, { print: true })] },
+    { id: 'sport', title: 'الملابس الرياضية', text: 'كنزات تدريب بكم طويل، بخمسة ألوان وخمسة مقاسات.', types: ['كنزات تدريب', '5 ألوان', 'طباعة اسم ورقم'], items: [
+      sport('g8', 'إحماء', 'كنزة تدريب بكم طويل', 25, 1), sport('g9', 'سبرنت', 'كنزة جري خفيفة', 25, 0), sport('g10', 'تكتيك', 'كنزة تدريب بكم طويل', 25, 3), sport('g11', 'مناورة', 'كنزة تدريب بكم طويل', 25, 2), sport('g12', 'ماراثون', 'كنزة جري خفيفة', 25, 4), sport('g13', 'صافرة', 'كنزة تدريب بكم طويل', 25, 3), sport('g14', 'احتياط', 'كنزة تدريب بكم طويل', 25, 0)] },
+    { id: 'daily', title: 'كل يوم', text: 'كنزات قطنية بسيطة تناسب كل يوم.', types: ['كنزات قطنية', '5 ألوان'], items: [
+      tee('g15', 'أساسي', 'كنزة قطنية بلون واحد', 15, {}, 1), tee('g16', 'هادئ', 'كنزة قطنية بلون واحد', 15, {}, 4), tee('g17', 'واسع', 'كنزة قطنية بلون واحد', 15, {}, 3), tee('g18', 'إسفلت', 'رمادي وحزام أسود', 15, { base: '#3b3e45', trim: K, ink: I, band: K }), tee('g19', 'خيط أحمر', 'عاجي بخطوط خمرية', 15, { base: '#e4dfd3', trim: '#74182a', ink: '#74182a', line: '#74182a' }), tee('g20', 'ذهب', 'أسود وشعار ذهبي', 15, { base: '#1a1b20', trim: '#1a1b20', ink: '#c9a65a' }), tee('g21', 'نصفان', 'عاجي وكحلي', 15, { base: '#e9e5da', trim: '#22375c', ink: '#22375c', half: '#22375c' })] }],
+    more: [
+      { id: 'winter', title: 'شتوي', items: [photo('q4', 'كنزة بخط جانبي', 'كنزة شتوية بأربعة ألوان', CL, { color: 2, colors: [v('أبيض', '#e9e9e7', 'q4a'), v('أسود', '#15161a', 'q4b'), v('كحلي', '#17203c', 'q4c'), v('أحمر', '#c01424', 'q4d')] }), photo('q5', 'جاكيت منفوخ', 'جاكيت شتوي بياقة عالية', CL, { color: 0, colors: [v('أحمر', '#c3142a', 'q5b'), v('أزرق', '#1f3fc4', 'q5a'), v('أسود', '#15161a', 'q5a'), v('أبيض', '#ece8de', 'q5a')] })] },
+      { id: 'socks', title: 'جوارب', items: [photo('q6b', 'جورب OG طويل', 'أبيض بشعار OG', SOCK), photo('q6a', 'جورب OG وسط', 'أبيض بشعار OG', SOCK), photo('q6c', 'جورب OG قصير', 'أبيض بشعار OG', SOCK), photo('q8', 'جورب رياضي طويل', 'أبيض بشعار أسود', SOCK), photo('q7', 'جورب ملوّن', 'ألوان ممزوجة، اختر لونك عبر واتساب', SOCK)] },
+      { id: 'shoes2', title: 'أحذية أخرى', items: [photo('q1', 'أزرق كهربائي', 'حذاء ملاعب، نعل بمسامير', MEN), photo('q2', 'أسود لامع', 'Sneakers بوسائد هواء', MEN, { shots: ['q2a', 'q2b', 'q2c'] }), photo('q3', 'منخفض كلاسيكي', 'Sneakers بخمسة ألوان', MEN, { color: 1, colors: [v('رمادي وأبيض', '#a9abae', 'q3a'), v('أسود وأبيض', '#1a1a1c', 'q3b'), v('زيتوني', '#5a5a44', 'q3c'), v('بني داكن', '#2a211d', 'q3d'), v('فحمي', '#4a4b50', 'q3e')] })] }] },
+  f: { title: 'نساء', more: [], stations: [
+    { id: 'shoes', title: 'أحذية النساء', text: 'فردة من كل نوع على الحائط. اختاري الحذاء لتري مقاساته من كل الجهات.', types: ['Sneakers', 'رياضي', 'عالي الرقبة'], items: [
+      shoe('w1', 'Runner وردي', 'حذاء جري خفيف', 45, 'runner', '#dfa3ab', '#8a4a55', '#f1eeea', '#3a2a2e', '#f1eeea', { sizes: WOMEN }), shoe('w2', 'High حليب', 'Sneakers عالي الرقبة', 55, 'high', '#efe9df', '#e58aa5', '#f6f3ee', '#e58aa5', '#e58aa5', { sizes: WOMEN }),
+      shoe('w3', 'Chunky لافندر', 'نعل سميك ومريح', 60, 'chunky', '#a99ac4', '#5d4c82', '#f1eeea', '#4a3f63', '#f1eeea', { sizes: WOMEN }), shoe('w4', 'Flat أبيض', 'Sneakers يومي بسيط', 40, 'flat', '#f3f1ec', '#f3f1ec', '#f7f5f0', '#e9b9c3', '#f7f5f0', { sizes: WOMEN }),
+      shoe('w5', 'Runner رماد', 'حذاء تدريب', 45, 'runner', '#9da1a6', '#ff4f97', '#f1eeea', '#3b3d42', '#ff4f97', { sizes: WOMEN }), shoe('w6', 'High توت', 'Sneakers عالي الرقبة', 55, 'high', '#7a1f3d', '#f1e3d8', '#f4efe8', '#3d0f1f', '#f1e3d8', { sizes: WOMEN }),
+      shoe('w7', 'Chunky كريم', 'نعل سميك ومريح', 60, 'chunky', '#e8d9c2', '#b98a64', '#f6f1e8', '#8a6748', '#f6f1e8', { sizes: WOMEN }), shoe('w8', 'Flat وردة', 'Sneakers يومي بسيط', 40, 'flat', '#e79ab0', '#e79ab0', '#f7f3ee', '#7c3c50', '#f7f3ee', { sizes: WOMEN })] }] }
+};
+export const lookOf = (p, c = p.color) => p.colors ? { ...p.look, ...p.colors[c] } : p.look;

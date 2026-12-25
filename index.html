@@ -5,21 +5,22 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OG Sports</title>
-<link rel="modulepreload" href="shop.js">
-<link rel="modulepreload" href="products.js">
-<link rel="modulepreload" href="paint.js">
-<link rel="modulepreload" href="stage.js">
-<link rel="modulepreload" href="shaders.js">
-<link rel="modulepreload" href="subdivide.js">
-<link rel="modulepreload" href="world.js">
-<link rel="modulepreload" href="three.js">
-<link rel="modulepreload" href="world-data.js">
+<link rel="modulepreload" href="r9/shop.js">
+<link rel="modulepreload" href="r9/products.js">
+<link rel="modulepreload" href="r9/paint.js">
+<link rel="modulepreload" href="r9/stage.js">
+<link rel="modulepreload" href="r9/shaders.js">
+<link rel="modulepreload" href="r9/subdivide.js">
+<link rel="modulepreload" href="r9/world.js">
+<link rel="modulepreload" href="r9/three.js">
+<link rel="modulepreload" href="r9/low.js">
+<link rel="modulepreload" href="r9/d0.js">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050505">
 <meta name="claude:search" content="Arabic, right-to-left demo shop for a sportswear store. A split gate, black for men and pink for women, leads into a dark 3D studio: sneakers on lit shelves around a neon OG sign, racks of team shirts and training tops. Buyers turn a product in 3D, pick size and colour, print a name and number on the back, kick it into the cart, and send the order by WhatsApp. Works as a plain list without 3D. Also: sneaker wall, football shirt customiser, immersive store.">
 <style>
-@font-face{font-family:Alexandria;src:url(alexandria-arabic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Alexandria;src:url(alexandria-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Alexandria;src:url(r9/alexandria-arabic-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;src:url(r9/alexandria-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 :root{color-scheme:dark;--neon:#eef4ff;--hot:#ff7a2f;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.2);--pad:clamp(16px,3.4vw,56px);--ease:cubic-bezier(.16,1,.3,1);--glass:rgba(13,13,16,.62)}
 [data-w=f]{--neon:#ff3d9a;--hot:#ff3d9a}
 *{box-sizing:border-box;min-width:0}
@@ -102,12 +103,12 @@ html:not(.gated) #gate{opacity:0;visibility:hidden;pointer-events:none}
 @media(max-width:760px),(max-aspect-ratio:1/1){
 #pd{inset:auto 0 0;width:100%;height:52dvh;padding:18px 18px 0;gap:13px;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%)}#pd h2{font-size:23px}#wh{display:none}#x{top:12px;left:12px}#pr{position:absolute;top:22px;left:66px;font-size:22px}.buy{bottom:0;padding:8px 0 calc(env(safe-area-inset-bottom) + 14px);margin-bottom:0}
 #nv{right:0;left:0;bottom:calc(52dvh + 12px);justify-content:space-between;padding:0 14px}#nv #no_{display:none}#big{padding:0 0 46dvh}#pic{inset:0 0 52dvh}#pic>*{position:absolute;inset:56px 0 0;margin:auto;width:auto;height:min(78%,44vh)}
-#card{display:none}#steps{left:0;right:0;transform:none;top:calc(env(safe-area-inset-top) + 66px);bottom:auto;justify-content:center;gap:18px}#steps button{font-size:14px}#steps button::before{inset:auto 0 4px}
+#card{display:none}#steps{left:0;right:0;transform:none;top:calc(env(safe-area-inset-top) + 66px);bottom:auto;justify-content:safe center;gap:18px;overflow-x:auto;padding:0 16px;scrollbar-width:none}#steps button{flex:none;font-size:14px}#steps button::before{inset:auto 0 4px}
 footer{align-items:flex-end;gap:12px}#at{font-size:28px}#ap{font-size:14px;min-height:3.4em}.ud{flex-direction:column}#brand{display:none}header{justify-content:center}.end{width:100%;justify-content:space-between;gap:4px}
 .gr{grid-template-columns:1fr 1fr;gap:10px}#net{width:180px}#toast{top:70px}}
 @media(max-height:760px) and (min-width:761px){#pd{gap:12px;padding-top:80px}.go{min-height:50px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}#seal .o{stroke-dashoffset:0!important}#seal .f{opacity:1!important}}
-.im:has(img){background:none}
+.im:has(img){background:none}.pc img.cutp,.pc img.ph{width:100%;height:100%;object-fit:cover}.pc img.cutp{object-fit:contain;padding:12px}.im:has(.cutp){background:radial-gradient(circle at 50% 38%,#4a4a52,#18181b 75%)}.pc .im{overflow:hidden}.pc i.ask,#pr.ask{direction:rtl;font-size:15px;color:var(--soft);font-weight:400}#pic .ph,#pic .cutp{width:auto;height:auto;max-width:min(86%,820px);max-height:78vh;border-radius:12px;object-fit:contain}#pic .ph{width:min(70%,760px)}#cl .th>img{height:100%;object-fit:cover}#cl .th>.cutp{object-fit:contain;padding:4px}@media(max-width:760px),(max-aspect-ratio:1/1){#pic .ph{width:auto;height:calc(100% - 76px);inset:64px 0 0;max-width:94%}#pic .cutp{height:auto;max-height:80%}#pr.ask{position:static}}
 .pick #gate,.pick #skip{display:none!important}.pick header.ui{opacity:1;visibility:visible}.top .end{width:auto}
 </style>
 </head>
@@ -137,6 +138,6 @@ footer{align-items:flex-end;gap:12px}#at{font-size:28px}#ap{font-size:14px;min-h
 <div id="toast" role="status"><span></span><button type="button">افتح السلة</button></div>
 <p id="load" role="status"></p><div id="no" role="alert" hidden></div>
 <script>/* a tap before the shop has loaded still counts */for(const s of["m","f"])document.getElementById("g"+s).onclick=()=>{self.OGWANT=s;document.getElementById("load").textContent="يُجهَّز العرض"};document.getElementById("skip").onclick=()=>{self.OGWANT="list";document.getElementById("load").textContent="تُفتح القائمة"}</script>
-<script type="module" src="shop.js"></script>
+<script type="module" src="r9/shop.js"></script>
 </body>
 </html>
